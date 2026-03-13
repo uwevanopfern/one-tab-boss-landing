@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONE TAB BOSS - Turn Every New Tab Into a Typing Battle!</title>
+  <meta name="description" content="A Chrome extension that transforms your new tab into an addictive typing game. Defeat bosses, level up, and compete on the leaderboard!">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ONE TAB BOSS - Typing Game Chrome Extension">
+  <meta property="og:description" content="Turn every new tab into a typing boss battle! Defeat bosses, level up, and climb the leaderboard.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://uwevanopfern.github.io/one-tab-boss-landing">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ONE TAB BOSS">
+  <meta name="twitter:description" content="Turn every new tab into a typing boss battle!">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2960129741278580"
+     crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3f 100%);
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Ad Container */
+    .ad-container {
+      text-align: center;
+      padding: 20px 0;
+      min-height: 100px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #00ffff, #00ccff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .tagline {
+      font-size: 1.5rem;
+      color: #aaaacc;
+      margin-bottom: 40px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 20px 50px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #000;
+      background: linear-gradient(135deg, #00ffff, #00cccc);
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(0, 255, 255, 0.3);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 20px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+      color: #00ffff;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 255, 255, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      color: #aaaacc;
+      line-height: 1.6;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 80px 20px;
+    }
+
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+      color: #00ffff;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .step {
+      text-align: center;
+      max-width: 250px;
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00ffff, #00cccc);
+      color: #000;
+      font-size: 1.5rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: #aaaacc;
+    }
+
+    /* Premium Section */
+    .premium {
+      padding: 80px 20px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .premium h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #ffd700;
+    }
+
+    .premium .subtitle {
+      text-align: center;
+      color: #aaaacc;
+      margin-bottom: 60px;
+      font-size: 1.1rem;
+    }
+
+    .premium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .premium-card {
+      background: rgba(255, 215, 0, 0.05);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .premium-card h3 {
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    .premium-card .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #00ffff;
+      margin-bottom: 10px;
+    }
+
+    .premium-card p {
+      color: #aaaacc;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #666;
+    }
+
+    footer a {
+      color: #00ffff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      margin-top: 20px;
+    }
+
+    .footer-links a {
+      margin: 0 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .tagline {
+        font-size: 1.2rem;
+      }
+
+      .cta-button {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>ONE TAB BOSS</h1>
+      <p class="tagline">Turn every new tab into a typing boss battle!</p>
+      <a href="https://chromewebstore.google.com/detail/uwe-opfern-blitz/pbokabiokdbioopihlioaeofloeoobg" class="cta-button">
+        Add to Chrome - It's Free
+      </a>
+      <p class="hero-note">Works on Chrome, Edge, Brave, and Opera</p>
+    </div>
+  </section>
+
+  <!-- Ad: Top Banner -->
+  <div class="ad-container">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2960129741278580"
+         data-ad-slot="auto"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2>Why You'll Love It</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⌨️</div>
+          <h3>Type to Battle</h3>
+          <p>Defeat bosses by typing words as fast as you can. Every correct word deals damage!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Level Up</h3>
+          <p>Earn XP and coins with every victory. Unlock tougher challenges as you progress.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>Global Leaderboard</h3>
+          <p>Compete with players worldwide. Can you reach the top of the rankings?</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎁</div>
+          <h3>Daily Rewards</h3>
+          <p>Come back every day for bonus rewards. Build your streak for bigger bonuses!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Quick Sessions</h3>
+          <p>Each boss takes just 30-60 seconds. Perfect for productive breaks!</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Privacy Focused</h3>
+          <p>No personal data required. Your data stays yours. Play anonymously.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Install</h3>
+          <p>Add the extension to Chrome in one click</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Open a New Tab</h3>
+          <p>Every new tab becomes your battle arena</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Type & Fight</h3>
+          <p>Type the words to deal damage to the boss</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Victory!</h3>
+          <p>Defeat the boss, earn rewards, level up!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ad: Mid-page -->
+  <div class="ad-container">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2960129741278580"
+         data-ad-slot="auto"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- Premium Section -->
+  <section class="premium">
+    <div class="container">
+      <h2>Go Premium</h2>
+      <p class="subtitle">Upgrade your experience with premium features</p>
+      <div class="premium-grid">
+        <div class="premium-card">
+          <h3>Remove Ads</h3>
+          <div class="price">$2.99</div>
+          <p>Remove all ads forever</p>
+        </div>
+        <div class="premium-card">
+          <h3>Premium Pass</h3>
+          <div class="price">$4.99</div>
+          <p>No Ads + 2x Coins + 1.5x XP + Streak Shield + Daily Doubler</p>
+        </div>
+        <div class="premium-card">
+          <h3>Skin Packs</h3>
+          <div class="price">$1.99 each</div>
+          <p>Neon, Dark, and Gold boss color themes</p>
+        </div>
+        <div class="premium-card">
+          <h3>Coin Packs</h3>
+          <div class="price">From $0.99</div>
+          <p>500, 1500, or 5000 coins with bonus savings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="hero" style="padding: 60px 20px;">
+    <div class="container">
+      <h2 style="font-size: 2rem; margin-bottom: 30px;">Ready to Transform Your Tabs?</h2>
+      <a href="https://chromewebstore.google.com/detail/uwe-opfern-blitz/pbokabiokdbioopihlioaeofloeoobg" class="cta-button">
+        Get ONE TAB BOSS Now
+      </a>
+    </div>
+  </section>
+
+  <!-- Ad: Bottom Banner -->
+  <div class="ad-container">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2960129741278580"
+         data-ad-slot="auto"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 ONE TAB BOSS. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://gist.github.com/uwevanopfern" target="_blank">Privacy Policy</a>
+        <a href="https://github.com/uwevanopfern/-ONE-TAB-BOSS">GitHub</a>
+        <a href="mailto:uweaime@gmail.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
